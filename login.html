@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>krishi sathi - Login & Signup</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+
+        /* ✔ Your uploaded image */
+        background: url('https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
+        no-repeat center center/cover;
+
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(2px);
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.95);
+        width: 90%;
+        margin-top: 20%;
+        margin-bottom: 20%;
+        max-width: 420px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.25);
+        text-align: center;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 27px;
+        font-weight: bold;
+    }
+
+    p {
+        margin: 5px 0 20px 0;
+        color: #444;
+        font-size: 14px;
+    }
+
+    .tabs {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .tabs button {
+        padding: 8px 24px;
+        border: 1px solid #0d8a31;
+        background: #fff;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .tabs .active {
+        background: #0d8a31;
+        color: white;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        margin: 18px -20px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+  /* Update the .extra section for better alignment of Remember Me/Forgot Password */
+.extra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Center items vertically */
+    font-size: 14px;
+    margin-top: 10px; /* Add some space above the line */
+}
+
+/* Ensure the anchor link is not unnecessarily spaced */
+.extra a {
+    text-decoration: none;
+    margin-top: 0; /* Resetting the margin to 0 */
+    margin-right: 0; /* Resetting the margin to 0 */
+    color: #0b8a47;
+}
+
+/* --- LOGICALLY ALIGN THE CHECKBOXES AND TEXT --- */
+.checkbox {
+    /* Use Flexbox for side-by-side alignment */
+    display: flex;
+    justify-content: flex-start; /* Aligns content to the left */
+    align-items: center; /* Vertically center the text and checkbox */
+    font-size: 12px;
+    margin-top: 10px;
+    margin-bottom: 20px; /* Add space below the checkbox before the button */
+    padding-left: 20px; /* Add padding to match input alignment */
+    text-align: left; /* Ensure text alignment is left */
+}
+
+/* Make sure the checkbox input is small and aligned */
+.checkbox input[type="checkbox"] {
+    width: auto; /* Allow checkbox to take its natural width */
+    margin: 0 5px 0 0; /* Small margin to the right of the checkbox */
+    padding: 0;
+}
+
+.checkbox a {
+    color: #0d8a31;
+    text-decoration: none;
+    /* Remove any strange margins/padding inherited from the general 'a' tag */
+    margin: 0 3px; 
+}
+
+    .submit-btn {
+        width: 100%;
+        background: #0d8a31;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .form-section {
+        display: none;
+        animation: fade 0.35s;
+    }
+
+    .form-section.active {
+        display: block;
+    }
+
+    @keyframes fade {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Welcome to krishi sathi</h2>
+    <p>Your trusted agricultural marketplace</p>
+
+    <div class="tabs">
+        <button id="loginTab" class="active">Sign In</button>
+        <button id="signupTab">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm" class="form-section active">
+        <input type="email" placeholder="Email Address">
+        <input type="password" placeholder="Password">
+
+        <button class="submit-btn">Login</button>
+
+        <div class="extra">
+            <label><input type="checkbox" > Remember me</label>
+            <a href="#">Forgot password?</a>
+        </div>
+
+        
+    </div>
+    
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" class="form-section">
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email Address">
+        <input type="password" placeholder="Create Password">
+
+        <select>
+            <option disabled selected>I am a...</option>
+            <option>Farmer</option>
+            <option>Buyer</option>
+            <option>Expert</option>
+            <option>Admin</option>
+        </select>
+
+        <div class="checkbox">
+            <input type="checkbox"> I agree to the 
+            <a href="#">Terms of Service</a> and 
+            <a href="#">Privacy Policy</a>
+        </div>
+
+        <button class="submit-btn">Create Account</button>
+    </div>
+<p class="footer-text">🔒 256-bit SSL Encryption • ✔️ Trusted by 10,000+ Users</p>
+ <p class="footer-text">Join the agricultural revolution with verified farmers and quality-conscious buyers.</p>
+</div>
+<script>
+   
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    
+    // Select the buttons inside the forms
+    const loginBtn = loginForm.querySelector(".submit-btn");
+    const signupBtn = signupForm.querySelector(".submit-btn");
+
+    // --- FUNCTION TO REDIRECT ---
+    // Now accepts the actual name and role
+    function simulateLogin(name, role = "Farmer") {
+        // 1. Save user state
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("userName", name); // <-- Saves the name passed to the function
+        localStorage.setItem("userRole", role); 
+        
+        // 2. Redirect to the Dashboard (index.html)
+        window.location.href = 'index.html'; 
+    }
+
+    // --- TAB SWITCHING LOGIC (Keep original) ---
+    loginTab.onclick = () => {
+        loginTab.classList.add("active");
+        signupTab.classList.remove("active");
+        loginForm.classList.add("active");
+        signupForm.classList.remove("active");
+    };
+
+    signupTab.onclick = () => {
+        signupTab.classList.add("active");
+        loginTab.classList.remove("active");
+        loginForm.classList.remove("active");
+        signupForm.classList.add("active");
+    };
+    
+    // --- LOGIN BUTTON EVENT ---
+    loginBtn.onclick = () => {
+        // For Login, retrieve existing user data or use defaults if first time
+        const currentName = localStorage.getItem("userName") || "Rushan";
+        const currentRole = localStorage.getItem("userRole") || "Farmer";
+        simulateLogin(currentName, currentRole);
+    };
+
+    // --- SIGNUP BUTTON EVENT (The core change) ---
+    signupBtn.onclick = () => {
+        // 1. Get the name from the first input field in the signup form
+        const fullNameInput = signupForm.querySelector('input[type="text"]').value.trim();
+        const selectedRole = signupForm.querySelector("select").value;
+
+        if (!fullNameInput) {
+            alert("Please enter your Full Name to sign up.");
+            return;
+        }
+        if (selectedRole === "I am a...") {
+             alert("Please select a role (Farmer, Buyer, or Expert) to sign up.");
+             return;
+        }
+
+        // 2. Pass the user's entered name and selected role to simulateLogin
+        simulateLogin(fullNameInput, selectedRole);
+    };
+
+
+
+    // --- TAB SWITCHING LOGIC (Keep original) ---
+    loginTab.onclick = () => {
+        loginTab.classList.add("active");
+        signupTab.classList.remove("active");
+        loginForm.classList.add("active");
+        signupForm.classList.remove("active");
+    };
+
+    signupTab.onclick = () => {
+        signupTab.classList.add("active");
+        loginTab.classList.remove("active");
+        loginForm.classList.remove("active");
+        signupForm.classList.add("active");
+    };
+    
+    // --- LOGIN BUTTON EVENT ---
+    loginBtn.onclick = () => {
+        // You would normally check email/password here.
+        // For this demo, we just simulate success.
+        simulateLogin(localStorage.getItem("userRole") || "Farmer");
+    };
+
+    // --- SIGNUP BUTTON EVENT ---
+    signupBtn.onclick = () => {
+        const selectedRole = signupForm.querySelector("select").value;
+
+        if (selectedRole === "I am a...") {
+             alert("Please select a role (Farmer, Buyer, or Expert) to sign up.");
+             return;
+        }
+
+        // You would normally validate and submit data here.
+        simulateLogin(selectedRole);
+    };
+// Inside the <script> block of your login/signup HTML
+
+// --- FUNCTION TO REDIRECT ---
+function simulateLogin(name, role = "Farmer") {
+    // 1. Save user state
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("userName", name);
+    localStorage.setItem("userRole", role); 
+    
+    // ⭐ NEW LINE: Store the current sign-up date/time
+    const signUpDate = new Date().toLocaleDateString('en-IN', {
+        year: 'numeric', 
+        month: 'short', 
+        day: 'numeric'
+    });
+    localStorage.setItem("signUpDate", signUpDate); 
+    
+    // 2. Redirect to the Dashboard (index.html)
+    window.location.href = 'index.html'; 
+}
+
+// ... rest of the login/signup script remains the same ...
+</script>
+
+</body>
+</html>

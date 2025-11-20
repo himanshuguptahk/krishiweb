@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Sarthi Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🌾 KrishiSathi Lite</div>
+    <ul id="navLinks">
+        <li class="nav-item active" data-page="dashboard">Dashboard</li>
+        <li class="nav-item" data-page="addListing">Add Listing</li>
+        <li class="nav-item" data-page="marketplace">Marketplace</li>
+        <li class="nav-item" data-page="expertVerification">Expert Centre</li>
+    </ul>
+
+    <div class="profile-area" id="profileAreaBtn">
+        <img id="profileImage" src="default-profile.png" class="profile-img">
+        <span class="profile-name">Rushan</span>
+        <span class="profile-role">Farmer</span>
+    </div>
+    
+    <input type="file" id="uploadDP" accept="image/*" style="display:none;">
+</div>
+
+<div id="profileMenu" class="profile-menu">
+    <p><strong>Name:</strong> <span id="menuName">Rushan</span></p>
+    <p><strong>Role:</strong> <span id="menuRole">Farmer</span></p>
+    <hr>
+    <p id="changeDpBtn" style="cursor:pointer;">📸 Change Profile Photo</p>
+    <p id="myProfileBtn" style="cursor:pointer;">👤 My Profile</p>
+    <hr>
+    <p class="logout" onclick="logout()">Logout</p> 
+</div>
+
+<div class="container">
+
+    <div id="dashboard" class="page">
+        <div class="banner">
+            <h2 id="welcomeText">Welcome Back, Farmer!</h2>
+            <p>Manage your crops, listings, and agricultural business.</p>
+            <div class="stats">
+                <div class="stat"><h3>12</h3><p>Listings</p></div>
+                <div class="stat"><h3>5</h3><p>New Inquiries</p></div>
+                <div class="stat"><h3>8</h3><p>Verified</p></div>
+                <div class="stat"><h3>₹47,000</h3><p>This Month</p></div>
+            </div>
+        </div>
+
+        <h3 style="margin-top:25px; color:green; background-color: #ffffff;padding: 10px;
+    border-radius: 10px; width: 150px; display: flex;justify-content: center;">Quick Actions</h3>
+        <div class="action-grid">
+            <div class="card" id="quickAddBtn">➕ Add New Listing</div>
+            <div class="card">📨 View Inquiries</div>
+            <div class="card">📊 View Analytics</div>
+        </div>
+
+        <h3 style="margin-top:25px; color:green; background-color: #ffffff;padding: 10px;
+    border-radius: 10px; width: 200px; display: flex;justify-content: center;">Your Recent Listings</h3>
+        <div class="listing-grid" id="dashboardListings">
+            </div>
+    </div>
+
+    <div id="addListing" class="page" style="display:none;">
+        <h2 style="color: #0c6f27;">Add New Crop Listing</h2>
+        <div class="form-box">
+            <input type="text" id="cropName" placeholder="Crop Name" required>
+            <input type="number" id="cropQty" placeholder="Quantity (KG)" required>
+            <input type="text" id="cropLocation" placeholder="Location" required>
+            <input type="number" id="cropPrice" placeholder="Price (₹) per KG" required>
+            <textarea id="cropDesc" rows="4" placeholder="Description"></textarea>
+            
+            <select id="cropCategory">
+                <option selected disabled>Select Category</option>
+                <option>Vegetable</option>
+                <option>Fruit</option>
+                <option>Grains</option>
+            </select>
+
+            <label style="margin-top: 25px;"><b>Upload Crop Photo</b></label>
+            <input type="file" id="cropPhoto" accept="image/*">
+            
+            <img id="previewImage" style="width: 100%; margin-top: 15px; border-radius: 10px; display: none; border: 1px solid #ccc;">
+            
+            <button id="submitListingBtn">Submit Listing</button>
+        </div>
+    </div>
+
+    <div id="marketplace" class="page" style="display:none;">
+        <h1 style="margin-left: 15px; color: #0c6f27;" >Marketplace</h1>
+        <p>Browse expert-verified agricultural products from trusted farmers across the regions. </p>
+
+        <div class="marketplace-overview">
+            <div class="marketplace-card"><h3>Total Verified Crops</h3><p id="totalVerifiedCount">0</p></div>
+            <div class="marketplace-card"><h3>Active Farmers</h3><p>89</p></div>
+            <div class="marketplace-card"><h3>Quality Rating</h3><p>98%</p></div>
+        </div>
+
+        <h3>Available Verified Crops</h3>
+        <div class="market-grid" id="marketListings">
+            <p style="padding:20px; color:#666;">No verified crops available at the moment.</p>
+        </div>
+    </div>
+
+    <div id="expertVerification" class="page" style="display:none;">
+        <h1 style="margin-left: 5px; color: #0c6f27; ">Expert Dashboard</h1>
+        <p>Review and verify crop listings to maintain quality standards.</p>
+
+        <div class="overview">
+            <div class="overview-card"><h3>Pending Review</h3><p id="pendingCount">0 Listings</p></div>
+            <div class="overview-card"><h3>Verified Today</h3><p>3 Listings</p></div>
+             <div class="overview-card"><h3>Total verify</h3><p>3 Listings</p></div>
+        </div>
+        
+        <h3>Pending Crop Verifications</h3>
+        <div id="pendingList" class="listing-grid"></div>
+
+        <h3 style="margin-top:35px;">History (Verified/Rejected)</h3>
+        <div id="verifiedList" class="listing-grid"></div>
+    </div>
+
+    <div id="myProfile" class="page" style="display:none;">
+        <h2>My Profile</h2>
+        <div class="form-box">
+            <label><b>Full Name</b></label>
+            <input type="text" id="editName" placeholder="Enter your name">
+            <label><b>Select Role</b></label>
+            <select id="editRole">
+                <option value="Farmer">Farmer (Seller)</option>
+                <option value="Buyer">Buyer</option>
+            </select>
+            <button id="saveProfileBtn">Save Changes</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
